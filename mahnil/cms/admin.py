@@ -35,6 +35,7 @@ SECTION_TO_KIND = {
     'resources': 'resource',
     'settings': 'settings',
 }
+EDITOR_ROUTE = f"/admin/({'|'.join(SECTION_TO_KIND)})"
 SECTION_TEXT = {
     'home': ('Homepage', 'Edit the homepage copy shown in the existing sections.'),
     'services': ('Services', 'Edit, order, archive, and publish the homepage services.'),
@@ -405,8 +406,6 @@ def _asset_choices(session, image_only=False, file_only=False, limit=None):
         is_image = asset.mime_type.startswith('image/')
         if image_only and not is_image:
             continue
-        if file_only and is_image:
-            continue
         result.append({
             'id': asset.id,
             'label': f'{asset.original_filename} · {asset.file_size // 1024} KB',
@@ -641,14 +640,12 @@ def _editor_context(section, req, *, error=None, notice=None, submitted=None):
     }
 
 
-@app.route(r'/admin/(home|services|portfolio|resources|settings)')
+@app.route(EDITOR_ROUTE)
 @admin_required
 @app.bodyguard(strict=True)
 @app.queryguard(fields=(guard.String('status', optional=True),), strict=True)
 @app.template('admin_editor.mako')
 def get(req, section):
-    if section not in SECTION_TO_KIND:
-        raise statuses.notfound()
     return _editor_context(section, req)
 
 
@@ -706,14 +703,12 @@ def _move_record(session, record, direction):
             item.display_order = position
 
 
-@app.route(r'/admin/(home|services|portfolio|resources|settings)', verb='post')
+@app.route(EDITOR_ROUTE, verb='post')
 @admin_required
 @app.bodyguard(fields=EDITOR_GUARDS, strict=True)
 @app.queryguard(strict=True)
 @app.template('admin_editor.mako')
 def update(req, section):
-    if section not in SECTION_TO_KIND:
-        raise statuses.notfound()
     verify_csrf(req)
     kind = SECTION_TO_KIND[section]
     action = req.form.get('action', '')

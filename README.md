@@ -59,6 +59,8 @@ The application needs PostgreSQL for content and login rate limits, Redis for yh
 
 The repository includes an optimized conceptual hero image at `public/images/hero-clarity-to-distinction.webp`. To use it, open `/admin/media` and upload that file, then select it under `/admin/home` > **Hero visual**. Give it descriptive alt text (for example, “Layered paper forms opening into an expressive shape”) or mark it decorative, then **Save draft** and **Publish**. The built-in image is not automatically attached or published. Clearing the Hero visual field removes the homepage reference; it does not delete the library asset. This content change needs no database migration.
 
+The services section uses four locally generated WebP fragrance campaign screens in `public/images/service-screen-*.webp`. The Direction, Creation, Presence, and Growth artworks share one fictional Vesper No. 04 concept; they were created with the built-in image-generation tool and have no external source assets. The cherry phone shells are CSS and remain separate from the screen artwork. Service titles, subtitles, and descriptions remain live HTML from the CMS.
+
 ## Database and migrations
 
 The CMS uses the existing SQLAlchemy/PostgreSQL integration. Schema changes are versioned under `mahnil/dbmigration/` and applied with:

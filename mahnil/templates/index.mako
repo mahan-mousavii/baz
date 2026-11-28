@@ -23,22 +23,46 @@
   % endif
 </section>
 
-<section class="services-section section-shell" id="services-work" aria-labelledby="services-title">
+<section class="services-section section-shell" id="services-work" aria-labelledby="services-title" data-services-section>
   <div class="section-intro">
     <p class="eyebrow">THINKING, THEN MAKING</p>
     <h2 id="services-title">${home['services_heading'] | h}</h2>
     <p class="section-summary">${home['services_intro'] | h}</p>
   </div>
-  <div class="service-list">
-    % for service in services:
-      <article class="service-row">
-        <div class="service-heading">
-          <div class="service-title-group">
-            <h3>${service['title'] | h}</h3>
-            <p class="service-subtitle">${service['subtitle'] | h}</p>
-          </div>
+  <div class="service-scroll-stage" data-service-stage>
+    <div class="service-scene" data-service-scene>
+      <p class="service-concept-note">Concept demonstration · fictional fragrance campaign. Original cherry concept phones; not an official iPhone rendering.</p>
+      <div class="service-carousel-window" data-service-window>
+        <div class="service-phone-board" data-service-board>
+          % for service_index, service in enumerate(services):
+            <% screen = ('direction', 'creation', 'presence', 'growth')[service_index % 4] %>
+            <article class="service-showcase" data-service-showcase>
+              <div class="service-phone-motion" data-service-phone aria-hidden="true">
+                <div class="phone-shell">
+                  <div class="phone-screen">
+                    <img src="/images/service-screen-${screen}.webp" width="700" height="1480" alt="" decoding="async" fetchpriority="high">
+                    <span class="phone-glass" aria-hidden="true"></span>
+                  </div>
+                  <span class="phone-island" aria-hidden="true"></span>
+                  <span class="phone-side-button phone-side-button-top" aria-hidden="true"></span>
+                  <span class="phone-side-button phone-side-button-bottom" aria-hidden="true"></span>
+                </div>
+              </div>
+              <div class="service-label">
+                <h3 id="service-label-${service_index}">${service['title'] | h}</h3>
+                <p class="service-subtitle">${service['subtitle'] | h}</p>
+                <p class="service-position-label" aria-hidden="true">0${service_index + 1} / 04</p>
+              </div>
+            </article>
+          % endfor
         </div>
-        <p class="service-description">${service['description'] | h}</p>
+      </div>
+    </div>
+  </div>
+  <div class="service-copy-grid">
+    % for service_index, service in enumerate(services):
+      <article class="service-copy" aria-labelledby="service-label-${service_index}">
+        <p>${service['description'] | h}</p>
       </article>
     % endfor
   </div>
